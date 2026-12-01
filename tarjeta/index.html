@@ -43,6 +43,7 @@
   .tc-form label.check input{width:18px;height:18px;flex-shrink:0;accent-color:var(--gold);padding:0;margin-top:2px}
   .tc-form label.check.bad{color:#e57373}
   .tc-form .btn{justify-content:center;width:100%}
+  .tc-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .tc-done{display:none;text-align:center;padding:28px 18px;border:1px solid var(--line);margin-top:22px}
   .tc-done h3{font-family:var(--display);font-weight:400;font-size:24px;color:var(--gold-l)}
   .tc-done p{color:var(--t-muted);font-size:14px;margin-top:8px}
@@ -105,19 +106,21 @@
   <section class="center" id="info">
     <span class="over">Solicita información</span>
     <h2 class="tc-title">Te contactamos <em>de inmediato</em></h2>
-    <p class="tc-txt">Déjanos tus datos y nuestro equipo te atenderá por WhatsApp.</p>
+    <p class="tc-txt">Déjanos tus datos y nuestro equipo comercial te contactará.</p>
     <form class="tc-form" id="tcForm" novalidate style="text-align:left">
       <label>Nombre *<input name="nombre" required minlength="3" maxlength="120" autocomplete="name" placeholder="Nombre del representante"></label>
       <label>Nombre de empresa *<input name="empresa" required minlength="2" maxlength="150" autocomplete="organization"></label>
       <label>Email *<input type="email" name="email" required maxlength="160" autocomplete="email" placeholder="correo@empresa.com"></label>
       <label>Teléfono *<input type="tel" name="telefono" required minlength="7" maxlength="25" pattern="[+0-9 \(\)\-]+" autocomplete="tel" placeholder="0412-1234567"></label>
-      <label class="check"><input type="checkbox" name="acepto" required> Confirmo que deseo recibir mensajes de San Miguel Hotel, Golf &amp; Club utilizando la información de contacto proporcionada.</label>
-      <button type="submit" class="btn btn-gold"><svg><use href="#i-wa"/></svg>Enviar información</button>
+      <label class="check"><input type="checkbox" name="acepta_mensajes" required> Confirmo que deseo recibir mensajes de San Miguel Hotel, Golf &amp; Club utilizando la información de contacto proporcionada.</label>
+      <label class="hp" aria-hidden="true">No llenar<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit" class="btn btn-gold">Enviar información</button>
       <p class="form-status" id="tcStatus" role="alert"></p>
     </form>
     <div class="tc-done" id="tcDone">
       <h3>¡Gracias!</h3>
-      <p>Abrimos WhatsApp con tus datos. Envía el mensaje y te responderemos pronto.</p>
+      <p>Recibimos tus datos. Nuestro equipo te contactará muy pronto.</p>
+      <a class="btn btn-gold" style="margin-top:18px" href="https://wa.me/584120842757?text=Hola%2C%20acabo%20de%20enviar%20mis%20datos%20desde%20la%20tarjeta%20digital." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Escríbenos ya</a>
     </div>
   </section>
 

@@ -39,6 +39,7 @@
     <nav class="tabs" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-view="eventos">Eventos</button>
       <button class="tab" role="tab" aria-selected="false" data-view="postulaciones">Postulaciones <span class="badge" id="newCount" hidden></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-view="tarjeta">Tarjeta <span class="badge" id="tjCount" hidden></span></button>
     </nav>
     <div class="adm-user"><span id="userEmail"></span><button class="btn btn-line" id="logout"><svg><use href="#i-out"/></svg>Salir</button></div>
   </header>
@@ -65,6 +66,20 @@
       </div>
     </div>
     <div id="postList" class="adm-list"></div>
+  </section>
+  <!-- TARJETA -->
+  <section class="adm-view" id="v-tarjeta" hidden>
+    <div class="adm-bar">
+      <div><h2>Solicitudes de la tarjeta digital</h2><p>Personas que dejaron sus datos en /tarjeta/.</p></div>
+      <div class="adm-actions">
+        <select id="tjFilter" aria-label="Filtrar por estado">
+          <option value="">Todas</option><option value="nueva">Nuevas</option><option value="contactada">Contactadas</option>
+          <option value="cerrada">Cerradas</option><option value="descartada">Descartadas</option>
+        </select>
+        <button class="btn btn-line" id="tjCsv">Exportar CSV</button>
+      </div>
+    </div>
+    <div id="tjList" class="adm-list"></div>
   </section>
 </div>
 
