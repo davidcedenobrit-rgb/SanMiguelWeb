@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel San Miguel Golf &amp; Club — ¡Más que un hotel!</title>
+<meta name="description" content="Tu mejor opción para viajes de negocio o turismo en Maturín. Habitaciones modernas, gastronomía, piscina y salones para eventos.">
+<meta property="og:title" content="Hotel San Miguel Golf &amp; Club — ¡Más que un hotel!">
+<meta property="og:description" content="Tu mejor opción para viajes de negocio o turismo en Maturín. Habitaciones modernas, gastronomía, piscina y salones para eventos.">
+<meta property="og:image" content="/assets/img/hero.webp">
+<meta name="theme-color" content="#0B141B">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  body{background:var(--navy-dd)}
+  .card{max-width:560px;margin:0 auto;background:var(--navy-d);min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,.4)}
+  .card section{padding:44px 24px}
+  .tc-hero{position:relative;padding:0!important;height:clamp(420px,78vh,620px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;overflow:hidden}
+  .tc-hero .bg{position:absolute;inset:0;background:url('/assets/img/hero.webp') center/cover;transform:scale(1.06);animation:heroZoom 12s var(--ease) forwards}
+  .tc-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,20,27,.55),rgba(11,20,27,.05) 35%,rgba(16,32,43,1))}
+  .tc-hero .in{position:relative;z-index:1;padding:0 24px 40px}
+  .tc-hero img.logo{height:92px;width:auto;margin:0 auto 22px}
+  .tc-hero h1{font-family:var(--display);font-weight:400;font-size:40px;line-height:1.02;letter-spacing:-.5px}
+  .tc-hero h1 em{color:var(--gold-l)}
+  .tc-hero p{color:rgba(255,255,255,.82);margin-top:12px;font-size:15px}
+  .tc-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+  .tc-actions .btn{justify-content:center;padding:14px 12px}
+  .tc-title{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.08;margin:14px 0 14px}
+  .tc-title em{font-style:italic;color:var(--gold-l)}
+  .tc-txt{color:var(--t-muted);font-size:15px}
+  .center{text-align:center}
+  .center .over::after{content:'';width:34px;height:1px;background:currentColor}
+
+  .tc-form{display:grid;gap:14px;margin-top:22px}
+  .tc-form label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--t-muted)}
+  .tc-form input{font:inherit;font-size:15px;font-weight:400;color:var(--white);background:var(--navy-dd);border:1px solid rgba(255,255,255,.15);border-radius:2px;padding:13px 12px}
+  .tc-form input:focus{outline:none;border-color:var(--gold)}
+  .tc-form .bad{border-color:#e57373}
+  .tc-form label.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;line-height:1.5;color:rgba(255,255,255,.78)}
+  .tc-form label.check input{width:18px;height:18px;flex-shrink:0;accent-color:var(--gold);padding:0;margin-top:2px}
+  .tc-form label.check.bad{color:#e57373}
+  .tc-form .btn{justify-content:center;width:100%}
+  .tc-done{display:none;text-align:center;padding:28px 18px;border:1px solid var(--line);margin-top:22px}
+  .tc-done h3{font-family:var(--display);font-weight:400;font-size:24px;color:var(--gold-l)}
+  .tc-done p{color:var(--t-muted);font-size:14px;margin-top:8px}
+
+  .tc-about{background:var(--navy);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tc-feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 4px;list-style:none}
+  .tc-feats li{border:1px solid var(--line);padding:14px 12px;font-size:12.5px;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:10px;line-height:1.3}
+  .tc-feats svg{width:20px;height:20px;color:var(--gold);flex-shrink:0}
+
+  .tc-gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+  .tc-gal img{width:100%;aspect-ratio:1;object-fit:cover}
+  .tc-gal img.wide{grid-column:span 2;aspect-ratio:16/10}
+
+  .tc-contact{background:var(--cream);color:var(--ink)}
+  .tc-contact .tc-title{color:var(--ink)}
+  .tc-list{list-style:none;display:grid;gap:10px;margin-top:20px}
+  .tc-list a,.tc-list div{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--white);border:1px solid var(--line-dk);font-size:14px;line-height:1.4;transition:border-color .3s}
+  .tc-list a:hover{border-color:#A9821A}
+  .tc-list svg{width:22px;height:22px;color:#A9821A;flex-shrink:0}
+  .tc-list small{display:block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink-m)}
+  .tc-social{display:flex;justify-content:center;gap:16px;margin-top:26px}
+  .tc-social a{width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--navy-dd);display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease),background .3s}
+  .tc-social a:hover{background:var(--gold-l);transform:translateY(-3px)}
+  .tc-social svg{width:26px;height:26px}
+  .tc-foot{padding:22px 24px 90px;text-align:center;font-size:11.5px;color:var(--t-soft)}
+  .tc-foot a{color:var(--gold-l)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 01-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 01-1.44-5.02c0-5.2 4.24-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 012.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.3 11.3 0 0012.05.7C5.8.7.7 5.8.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.33 11.33 0 005.42 1.38h.01c6.25 0 11.35-5.1 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 00-3-3h-7v3M7 11.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3v8a2 2 0 002 2v8M10 3v8a2 2 0 01-2 2M8 3v6M16 21V3c2.5 1 4 3.5 4 7h-4"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14.6c2.3.3 3.7 1.9 4 4.4"/></symbol>
+</svg>
+
+<main class="card">
+
+  <!-- 1. Portada -->
+  <section class="tc-hero">
+    <div class="bg" role="img" aria-label="Hotel San Miguel Golf & Club"></div>
+    <div class="in">
+      <img class="logo" src="/assets/logos/sanmiguel.png" alt="San Miguel Hotel, Golf & Club">
+      <h1>¡Más que <em>un hotel!</em></h1>
+      <p>Hospedaje, gastronomía, piscina y salones para eventos en Maturín.</p>
+      <div class="tc-actions">
+        <a class="btn btn-gold" href="https://wa.me/584120842757?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Hotel%20San%20Miguel%20Golf%20%26%20Club." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+        <a class="btn btn-line" href="https://instagram.com/hotelsanmiguelg" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Formulario -->
+  <section class="center" id="info">
+    <span class="over">Solicita información</span>
+    <h2 class="tc-title">Te contactamos <em>de inmediato</em></h2>
+    <p class="tc-txt">Déjanos tus datos y nuestro equipo te atenderá por WhatsApp.</p>
+    <form class="tc-form" id="tcForm" novalidate style="text-align:left">
+      <label>Nombre *<input name="nombre" required minlength="3" maxlength="120" autocomplete="name" placeholder="Nombre del representante"></label>
+      <label>Nombre de empresa *<input name="empresa" required minlength="2" maxlength="150" autocomplete="organization"></label>
+      <label>Email *<input type="email" name="email" required maxlength="160" autocomplete="email" placeholder="correo@empresa.com"></label>
+      <label>Teléfono *<input type="tel" name="telefono" required minlength="7" maxlength="25" pattern="[+0-9 \(\)\-]+" autocomplete="tel" placeholder="0412-1234567"></label>
+      <label class="check"><input type="checkbox" name="acepto" required> Confirmo que deseo recibir mensajes de San Miguel Hotel, Golf &amp; Club utilizando la información de contacto proporcionada.</label>
+      <button type="submit" class="btn btn-gold"><svg><use href="#i-wa"/></svg>Enviar información</button>
+      <p class="form-status" id="tcStatus" role="alert"></p>
+    </form>
+    <div class="tc-done" id="tcDone">
+      <h3>¡Gracias!</h3>
+      <p>Abrimos WhatsApp con tus datos. Envía el mensaje y te responderemos pronto.</p>
+    </div>
+  </section>
+
+  <!-- 3. Más que un hotel -->
+  <section class="tc-about center">
+    <span class="over">El hotel</span>
+    <h2 class="tc-title">¡Más que <em>un hotel!</em></h2>
+    <p class="tc-txt">Tu mejor opción para viajes de negocio o turismo. Disfruta de habitaciones modernas, excelente gastronomía, piscina y salones para eventos. Combinamos comodidad, naturaleza, versatilidad y el mejor servicio.</p>
+    <ul class="tc-feats" style="text-align:left">
+      <li><svg><use href="#i-bed"/></svg>291 habitaciones en 2 torres</li>
+      <li><svg><use href="#i-food"/></svg>9 propuestas gastronómicas</li>
+      <li><svg><use href="#i-drop"/></svg>Piscinas y bienestar</li>
+      <li><svg><use href="#i-user"/></svg>6 salones para eventos</li>
+    </ul>
+    <div class="tc-actions">
+      <a class="btn btn-gold" href="https://wa.me/584120842757?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Hotel%20San%20Miguel%20Golf%20%26%20Club." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="btn btn-line" href="https://instagram.com/hotelsanmiguelg" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a>
+    </div>
+  </section>
+
+  <!-- 4. Galería -->
+  <section class="center">
+    <span class="over">Galería</span>
+    <h2 class="tc-title">Vive <em>San Miguel</em></h2>
+    <div class="tc-gal">
+      <img class="wide" src="/assets/img/aerial-pools.webp" alt="Vista aérea de las piscinas" loading="lazy">
+      <img src="/assets/img/torre-vip.webp" alt="Torre VIP" loading="lazy">
+      <img src="/assets/img/vip-premier-1.webp" alt="Habitación Premier" loading="lazy">
+      <img src="/assets/img/gastronomia.webp" alt="Gastronomía" loading="lazy">
+      <img src="/assets/img/bienestar.webp" alt="Bienestar" loading="lazy">
+      <img class="wide" src="/assets/img/gran-salon.webp" alt="Gran salón de eventos" loading="lazy">
+      <img src="/assets/img/golf.webp" alt="Golf" loading="lazy">
+      <img src="/assets/img/arbol-exterior.webp" alt="Casa del Árbol" loading="lazy">
+      <img class="wide" src="/assets/img/aerial-sunset.webp" alt="Atardecer en el hotel" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 5. Contáctanos -->
+  <section class="tc-contact center">
+    <span class="over" style="color:#A9821A">Contáctanos</span>
+    <h2 class="tc-title">Estamos para <em style="color:#A9821A">atenderte</em></h2>
+    <ul class="tc-list" style="text-align:left">
+      <li><a href="mailto:reservashotelsanmiguel1@gmail.com"><svg><use href="#i-mail"/></svg><span><small>Correo</small>reservashotelsanmiguel1@gmail.com</span></a></li>
+      <li><a href="https://wa.me/584120842757" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span><small>WhatsApp</small>+58 412-0842757</span></a></li>
+      <li><a href="tel:+582913711000"><svg><use href="#i-phone"/></svg><span><small>Reservas</small>+58 291 371 1000</span></a></li>
+      <li><a href="https://maps.app.goo.gl/1aAGENHYkmU3GXGT8" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span><small>Dirección</small>Km 1 Vía La Toscana, Calle Guarapiche, Urb. San Miguel, Maturín, Monagas</span></a></li>
+    </ul>
+    <div class="tc-social">
+      <a href="https://instagram.com/hotelsanmiguelg" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a href="https://wa.me/584120842757" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+    </div>
+  </section>
+
+  <div class="tc-foot">© 2026 Hotel San Miguel Golf &amp; Club · <a href="/">Visita nuestra web</a></div>
+</main>
+
+<a class="wa-float" href="https://wa.me/584120842757?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Hotel%20San%20Miguel%20Golf%20%26%20Club." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script src="/assets/js/tarjeta.js"></script>
+</body>
+</html>
