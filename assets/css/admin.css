@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 .adm{background:#0E1920;min-height:100vh}
 .adm-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
 .adm-card{background:var(--navy-d);border:1px solid var(--line);padding:clamp(24px,4vw,40px);width:100%}
@@ -33,10 +34,10 @@
 .adm-main p{font-size:12.5px;color:var(--t-muted);margin:4px 0 8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .st{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 8px;border-radius:2px;background:rgba(255,255,255,.07);color:var(--t-muted)}
-.st-on,.st-aprobada{background:rgba(129,199,132,.15);color:#81c784}
+.st-on,.st-aprobada,.st-cerrada{background:rgba(129,199,132,.15);color:#81c784}
 .st-off,.st-past{background:rgba(255,255,255,.07);color:var(--t-soft)}
 .st-hot,.st-nueva{background:rgba(210,166,43,.18);color:var(--gold-l)}
-.st-sold,.st-rechazada{background:rgba(229,115,115,.15);color:#e57373}
+.st-sold,.st-rechazada,.st-descartada{background:rgba(229,115,115,.15);color:#e57373}
 .st-contactada{background:rgba(100,181,246,.15);color:#64b5f6}
 .adm-row-act{display:flex;gap:8px}
 .adm-row-act .btn{padding:10px 14px}

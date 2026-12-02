@@ -29,6 +29,7 @@
     $('#app').hidden = false;
     loadEvents();
     loadPosts();
+    loadTarjeta();
   }
   function showLogin(msg) {
     $('#app').hidden = true;
@@ -261,6 +262,65 @@
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     a.download = `postulaciones-corporativas-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+  });
+
+  /* ── tarjeta digital ── */
+  const TJ_ESTADOS = { nueva: 'Nueva', contactada: 'Contactada', cerrada: 'Cerrada', descartada: 'Descartada' };
+  let TJ = [];
+  async function loadTarjeta() {
+    const { data, error } = await sb.from('solicitudes_tarjeta')
+      .select('id,nombre,empresa,email,telefono,estado,notas_internas,created_at')
+      .order('created_at', { ascending: false }).limit(500);
+    if (error) { $('#tjList').innerHTML = '<p class="adm-empty">No se pudieron cargar las solicitudes.</p>'; return; }
+    TJ = data;
+    const nuevas = data.filter(p => p.estado === 'nueva').length;
+    $('#tjCount').hidden = !nuevas; $('#tjCount').textContent = nuevas;
+    renderTarjeta();
+  }
+  function renderTarjeta() {
+    const f = $('#tjFilter').value;
+    const list = f ? TJ.filter(p => p.estado === f) : TJ;
+    $('#tjList').innerHTML = list.length ? list.map(p => {
+      const tel = p.telefono.replace(/[^\d]/g, '').replace(/^0/, '58');
+      return `<article class="adm-post" data-id="${esc(p.id)}">
+        <div class="post-head">
+          <div><h3>${esc(p.nombre)}</h3><p>${esc(p.empresa)}</p></div>
+          <div class="post-meta"><span class="st st-${esc(p.estado)}">${esc(TJ_ESTADOS[p.estado])}</span><small>${esc(fmtTs(p.created_at))}</small></div>
+        </div>
+        <dl class="post-dl">
+          <div><dt>Correo</dt><dd><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></dd></div>
+          <div><dt>Teléfono</dt><dd><a href="https://wa.me/${esc(tel)}" target="_blank" rel="noopener">${esc(p.telefono)}</a></dd></div>
+        </dl>
+        <div class="post-edit">
+          <select data-f="estado" aria-label="Estado">${Object.entries(TJ_ESTADOS).map(([v, l]) => `<option value="${v}"${v === p.estado ? ' selected' : ''}>${l}</option>`).join('')}</select>
+          <input data-f="notas" maxlength="2000" placeholder="Notas internas (seguimiento…)" value="${esc(p.notas_internas || '')}">
+          <button class="btn btn-gold" data-save>Guardar</button>
+        </div>
+      </article>`;
+    }).join('') : '<p class="adm-empty">No hay solicitudes en este estado.</p>';
+  }
+  $('#tjFilter').addEventListener('change', renderTarjeta);
+  $('#tjList').addEventListener('click', async e => {
+    const b = e.target.closest('[data-save]'); if (!b) return;
+    const card = b.closest('.adm-post');
+    b.disabled = true;
+    const { error } = await sb.from('solicitudes_tarjeta').update({
+      estado: card.querySelector('[data-f=estado]').value,
+      notas_internas: card.querySelector('[data-f=notas]').value.trim() || null,
+    }).eq('id', card.dataset.id);
+    b.disabled = false;
+    b.textContent = error ? 'Error' : 'Guardado ✓';
+    setTimeout(() => { b.textContent = 'Guardar'; }, 1800);
+    if (!error) loadTarjeta();
+  });
+  $('#tjCsv').addEventListener('click', () => {
+    const cols = ['created_at', 'nombre', 'empresa', 'email', 'telefono', 'estado', 'notas_internas'];
+    const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+    const csv = '\uFEFF' + [cols.join(','), ...TJ.map(p => cols.map(c => cell(p[c])).join(','))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `solicitudes-tarjeta-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
   });
 
