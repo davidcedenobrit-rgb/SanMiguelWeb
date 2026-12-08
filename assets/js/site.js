@@ -182,6 +182,12 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa);
 /* ── nav ── */
 const nav = document.getElementById('nav'), burger = document.getElementById('burger');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const heroVid = document.querySelector('.hero-video');
+if (heroVid && !calm && !(navigator.connection && navigator.connection.saveData)) {
+  heroVid.addEventListener('playing', () => heroVid.classList.add('on'), {once:true});
+  heroVid.src = matchMedia('(max-width:900px)').matches ? '/assets/video/hero-720.mp4' : '/assets/video/hero-1080.mp4';
+  heroVid.play().catch(() => {});
+}
 const plxBg = [...document.querySelectorAll('.hero-bg, .page-hero .bg, .ca-hero .bg')];
 const plxIn = [...document.querySelectorAll('.feat-media img, #stats .bg')];
 let lastY = scrollY, ticking = false;
