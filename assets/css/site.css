@@ -102,7 +102,7 @@ h1 em,h2 em,h3 em,h4 em{font-weight:700}
 
 /* ── stats ── */
 #stats{padding:clamp(70px,9vw,110px) 0;overflow:hidden}
-#stats .bg{position:absolute;inset:0;background:url('/assets/img/aerial-pools.webp') center/cover;opacity:.28}
+#stats .bg{position:absolute;inset:0;background:url('/assets/img/dron-4.webp') center/cover;opacity:.28}
 #stats::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--navy-dd),rgba(11,20,27,.6),var(--navy-dd))}
 .stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .stat{border-left:1px solid var(--line);padding-left:26px}
