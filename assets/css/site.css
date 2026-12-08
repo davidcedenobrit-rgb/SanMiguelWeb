@@ -154,7 +154,7 @@ h1 em,h2 em,h3 em,h4 em{font-weight:700}
 
 /* ── casa del árbol ── */
 #casa-del-arbol{background:var(--navy-dd);padding-top:0;overflow:hidden}
-.ca-hero{position:relative;min-height:clamp(440px,72vh,720px);display:flex;align-items:flex-end;padding-bottom:clamp(50px,8vw,100px)}
+.ca-hero{position:relative;overflow:hidden;min-height:clamp(440px,72vh,720px);display:flex;align-items:flex-end;padding-bottom:clamp(50px,8vw,100px)}
 .ca-hero .bg{position:absolute;inset:0;background:url('/assets/img/arbol-noche.webp') center 40%/cover;filter:brightness(1.25)}
 .ca-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,20,27,.8),rgba(11,20,27,.35) 45%,rgba(11,20,27,0) 70%),linear-gradient(180deg,rgba(11,20,27,.25) 0%,rgba(11,20,27,0) 40%,rgba(11,20,27,.7) 85%,var(--navy-dd) 100%)}
 .ca-hero .wrap{position:relative;z-index:1;width:100%;text-shadow:0 2px 14px rgba(0,0,0,.6)}
