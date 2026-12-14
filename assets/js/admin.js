@@ -30,6 +30,7 @@
     loadEvents();
     loadPosts();
     loadTarjeta();
+    loadContacto();
   }
   function showLogin(msg) {
     $('#app').hidden = true;
@@ -321,6 +322,66 @@
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     a.download = `solicitudes-tarjeta-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+  });
+
+  /* ── contacto ── */
+  const CT_ASUNTOS = { habitaciones: 'Reserva de habitación', arbol: 'Casa del Árbol', eventos: 'Eventos y salones', gastronomia: 'Gastronomía', deportes: 'Deportes y bienestar', otro: 'Otro' };
+  let CT = [];
+  async function loadContacto() {
+    const { data, error } = await sb.from('mensajes_contacto')
+      .select('id,nombre,email,telefono,asunto,mensaje,idioma,estado,notas_internas,created_at')
+      .order('created_at', { ascending: false }).limit(500);
+    if (error) { $('#ctList').innerHTML = '<p class="adm-empty">No se pudieron cargar los mensajes.</p>'; return; }
+    CT = data;
+    const nuevas = data.filter(p => p.estado === 'nueva').length;
+    $('#ctCount').hidden = !nuevas; $('#ctCount').textContent = nuevas;
+    renderContacto();
+  }
+  function renderContacto() {
+    const f = $('#ctFilter').value;
+    const list = f ? CT.filter(p => p.estado === f) : CT;
+    $('#ctList').innerHTML = list.length ? list.map(p => {
+      const tel = p.telefono.replace(/[^\d]/g, '').replace(/^0/, '58');
+      return `<article class="adm-post" data-id="${esc(p.id)}">
+        <div class="post-head">
+          <div><h3>${esc(p.nombre)}</h3><p>${esc(CT_ASUNTOS[p.asunto] || p.asunto)}${p.idioma === 'en' ? ' · Inglés' : ''}</p></div>
+          <div class="post-meta"><span class="st st-${esc(p.estado)}">${esc(TJ_ESTADOS[p.estado])}</span><small>${esc(fmtTs(p.created_at))}</small></div>
+        </div>
+        <dl class="post-dl">
+          <div><dt>Correo</dt><dd><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></dd></div>
+          <div><dt>Teléfono</dt><dd><a href="https://wa.me/${esc(tel)}" target="_blank" rel="noopener">${esc(p.telefono)}</a></dd></div>
+          <div class="full"><dt>Mensaje</dt><dd style="white-space:pre-wrap">${esc(p.mensaje)}</dd></div>
+        </dl>
+        <div class="post-edit">
+          <select data-f="estado" aria-label="Estado">${Object.entries(TJ_ESTADOS).map(([v, l]) => `<option value="${v}"${v === p.estado ? ' selected' : ''}>${l}</option>`).join('')}</select>
+          <input data-f="notas" maxlength="2000" placeholder="Notas internas (seguimiento…)" value="${esc(p.notas_internas || '')}">
+          <button class="btn btn-gold" data-save>Guardar</button>
+        </div>
+      </article>`;
+    }).join('') : '<p class="adm-empty">No hay mensajes en este estado.</p>';
+  }
+  $('#ctFilter').addEventListener('change', renderContacto);
+  $('#ctList').addEventListener('click', async e => {
+    const b = e.target.closest('[data-save]'); if (!b) return;
+    const card = b.closest('.adm-post');
+    b.disabled = true;
+    const { error } = await sb.from('mensajes_contacto').update({
+      estado: card.querySelector('[data-f=estado]').value,
+      notas_internas: card.querySelector('[data-f=notas]').value.trim() || null,
+    }).eq('id', card.dataset.id);
+    b.disabled = false;
+    b.textContent = error ? 'Error' : 'Guardado ✓';
+    setTimeout(() => { b.textContent = 'Guardar'; }, 1800);
+    if (!error) loadContacto();
+  });
+  $('#ctCsv').addEventListener('click', () => {
+    const cols = ['created_at', 'nombre', 'email', 'telefono', 'asunto', 'mensaje', 'idioma', 'estado', 'notas_internas'];
+    const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+    const csv = '﻿' + [cols.join(','), ...CT.map(p => cols.map(c => cell(c === 'asunto' ? CT_ASUNTOS[p[c]] || p[c] : p[c])).join(','))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `mensajes-contacto-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
   });
 
