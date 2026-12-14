@@ -622,3 +622,7 @@ footer{background:#070D12;padding:70px 0 30px;border-top:1px solid var(--line)}
   .evx-wide{order:-2;aspect-ratio:16/9}
   .evx-mid{order:-1;grid-column:1/-1;aspect-ratio:16/9}
 }
+.evx-play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:rgba(11,20,27,.55);border:1px solid rgba(255,255,255,.6);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);transition:background .25s,transform .25s}
+.evx-play:hover{background:var(--gold);color:var(--navy-dd);border-color:var(--gold)}
+.evx-play svg{width:26px;height:26px;margin-left:3px}
+.evx-item.playing .evx-play{opacity:0;pointer-events:none}
