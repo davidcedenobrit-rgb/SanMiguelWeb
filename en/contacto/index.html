@@ -67,7 +67,7 @@
   <div class="wrap">
     <div class="crumbs ph-in"><a href="/en/">Home</a> &nbsp;/&nbsp; Contact</div>
     <h1 class="ph-in">Your next experience<br><em>starts here</em></h1>
-    <p class="ph-in">Message us on WhatsApp or call our reservations team.</p>
+    <p class="ph-in">Message us on WhatsApp, call our reservations team or leave us a message.</p>
   </div>
 </section>
 <section id="contacto" class="solo">
@@ -78,6 +78,36 @@
       <a class="ct rv d1" href="tel:+582913711000"><svg><use href="#i-phone"/></svg><small>Reservations</small><b>+58 291 371 1000</b><span>Plan your stay with our team</span></a>
       <a class="ct rv d2" href="https://wa.me/584124433780" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg><small>Casa del Árbol</small><b>+58 412 443 3780</b><span>Bookings for this exclusive experience</span></a>
       <a class="ct rv d3" href="https://instagram.com/hotelsanmiguelg" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><small>Instagram</small><b>@hotelsanmiguelg</b><span>Discover experiences and what's new</span></a>
+    </div>
+    <div class="ctf rv">
+      <div class="ctf-intro">
+        <span class="over">Write to us</span>
+        <h2 class="h2">Would you like us to <em>contact you</em>?</h2>
+        <p class="lead">Leave us your message and our team will get back to you by email or WhatsApp shortly.</p>
+        <ul class="ctf-list"><li>Room and Casa del Árbol reservations</li><li>Events, venues and celebrations</li><li>Dining, sports and wellness</li></ul>
+      </div>
+      <div>
+        <form id="ctForm" class="corp-form" novalidate>
+          <fieldset>
+            <label class="span2">Full name *<input name="nombre" required minlength="3" maxlength="120" autocomplete="name"></label>
+            <label>Email *<input type="email" name="email" required maxlength="160" autocomplete="email"></label>
+            <label>Phone *<input type="tel" name="telefono" required minlength="7" maxlength="25" pattern="[+0-9 \(\)\-]+" autocomplete="tel" placeholder="+1 555 123 4567"></label>
+            <label class="span2">Subject *
+              <select name="asunto" required><option value="">Select</option><option value="habitaciones">Room reservation</option><option value="arbol">Casa del Árbol</option><option value="eventos">Events and venues</option><option value="gastronomia">Dining</option><option value="deportes">Sports and wellness</option><option value="otro">Other</option></select>
+            </label>
+            <label class="span2">Message *<textarea name="mensaje" rows="5" required minlength="10" maxlength="2000" placeholder="Tell us your dates, number of guests or anything you need…"></textarea></label>
+          </fieldset>
+          <label class="hp" aria-hidden="true">Do not fill<input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="corp-legal">By submitting, you authorize Hotel San Miguel Golf &amp; Club to contact you about this message. Your data is never shared with third parties.</p>
+          <button type="submit" class="btn btn-gold">Send message</button>
+          <p class="form-status" id="ctStatus" role="alert"></p>
+        </form>
+        <div id="ctDone" class="corp-done" hidden>
+          <h3>Message received!</h3>
+          <p>Thank you for writing to us. Our team will get back to you very soon.</p>
+          <a class="btn btn-gold" href="https://wa.me/584120842757" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Message us on WhatsApp</a>
+        </div>
+      </div>
     </div>
     <div class="map rv">
       <div class="map-info">
@@ -149,5 +179,6 @@
 </div>
 
 <script src="/assets/js/site.js"></script>
+<script src="/assets/js/contacto.js"></script>
 </body>
 </html>
