@@ -238,6 +238,15 @@ if (heroVid && !calm && !(navigator.connection && navigator.connection.saveData)
   heroVid.src = matchMedia('(max-width:900px)').matches ? '/assets/video/hero2-720.mp4' : '/assets/video/hero2-1080.mp4';
   heroVid.play().catch(() => {});
 }
+const evxV = document.querySelectorAll('.evx-v');
+if (evxV.length && !calm && !(navigator.connection && navigator.connection.saveData)) {
+  const evxObs = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+    else if (!v.paused) v.pause();
+  }), {rootMargin:'150px 0px'});
+  evxV.forEach(v => evxObs.observe(v));
+}
 const plxBg = [...document.querySelectorAll('.hero-bg, .page-hero .bg, .ca-hero .bg')];
 const plxIn = [...document.querySelectorAll('.feat-media img, #stats .bg')];
 let lastY = scrollY, ticking = false;
