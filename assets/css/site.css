@@ -289,6 +289,7 @@ h1 em,h2 em,h3 em,h4 em{font-weight:700}
 .perks-list div{background:var(--navy-d);padding:22px 20px}
 .perks-list b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--gold-ll);display:block;line-height:1.2;margin-bottom:6px}
 .perks-list span{font-size:12px;color:var(--t-muted)}
+.perks-list div:last-child:nth-child(3n+2){grid-column:span 2}
 
 /* ── galería ── */
 #galeria{background:var(--navy-dd)}
@@ -387,6 +388,8 @@ footer{background:#070D12;padding:70px 0 30px;border-top:1px solid var(--line)}
   .ev-type{aspect-ratio:16/11}
   .collage{grid-template-rows:170px 170px}
   .perks-list{grid-template-columns:1fr 1fr}
+  .perks-list div:last-child:nth-child(3n+2){grid-column:auto}
+  .perks-list div:last-child:nth-child(2n+1){grid-column:span 2}
   .hero-rail{display:none}
   .facilities{grid-template-columns:1fr}
   .fac.a{grid-column:span 1}
