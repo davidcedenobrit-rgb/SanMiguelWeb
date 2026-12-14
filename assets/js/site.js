@@ -239,10 +239,23 @@ if (heroVid && !calm && !(navigator.connection && navigator.connection.saveData)
   heroVid.play().catch(() => {});
 }
 const evxV = document.querySelectorAll('.evx-v');
-if (evxV.length && !calm && !(navigator.connection && navigator.connection.saveData)) {
+if (evxV.length) {
+  const auto = !calm && !(navigator.connection && navigator.connection.saveData);
+  const start = v => { if (!v.getAttribute('src')) v.src = v.dataset.src; return v.play(); };
+  evxV.forEach(v => {
+    const box = v.parentElement;
+    const btn = document.createElement('button');
+    btn.className = 'evx-play'; btn.type = 'button';
+    btn.setAttribute('aria-label', L('Reproducir video', 'Play video'));
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+    btn.addEventListener('click', () => { v.dataset.user = '1'; start(v).catch(() => {}); });
+    box.appendChild(btn);
+    v.addEventListener('playing', () => box.classList.add('playing'));
+    v.addEventListener('pause', () => box.classList.remove('playing'));
+  });
   const evxObs = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
-    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+    if (e.isIntersecting) { if (auto || v.dataset.user) start(v).catch(() => {}); }
     else if (!v.paused) v.pause();
   }), {rootMargin:'150px 0px'});
   evxV.forEach(v => evxObs.observe(v));
