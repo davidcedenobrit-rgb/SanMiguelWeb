@@ -608,3 +608,4 @@ footer{background:#070D12;padding:70px 0 30px;border-top:1px solid var(--line)}
 .nav-lang a[aria-current]{color:var(--gold-l)}
 @media(max-width:1320px){.nav-lang{margin-left:auto;margin-right:0}}
 .nav-links a{white-space:nowrap}
+.nav-logo{flex-shrink:0}.nav-logo img{max-width:none}
