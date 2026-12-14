@@ -2,9 +2,14 @@ const WA = '584120842757';
 const wa = (msg) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg = (id) => `<svg><use href="#i-${id}"/></svg>`;
+const EN = document.documentElement.lang === 'en';
+const L = (es, en) => EN ? en : es;
+const PRE = EN ? '/en' : '';
+/* merge English fields over Spanish data (same order) */
+const tr = (arr, en) => { if (EN) arr.forEach((v, i) => Object.assign(v, en[i] || {})); return arr; };
 
 /* ── habitaciones ── */
-const AMEN = [['wifi','WiFi'],['tv','Smart TV'],['snow','Aire acondicionado'],['desk','Escritorio'],['drop','Agua caliente'],['safe','Caja fuerte'],['bell','Room Service'],['car','Estacionamiento']];
+const AMEN = [['wifi','WiFi'],['tv','Smart TV'],['snow',L('Aire acondicionado','Air conditioning')],['desk',L('Escritorio','Work desk')],['drop',L('Agua caliente','Hot water')],['safe',L('Caja fuerte','In-room safe')],['bell','Room Service'],['car',L('Estacionamiento','Parking')]];
 const ROOMS = {
   vip: {
     extra: 20,
@@ -26,9 +31,18 @@ const ROOMS = {
     ]
   }
 };
+if (EN) {
+  const RN = {sencilla:'Single Room', doble:'Double Room', junior:'Junior Suite', premier:'Premier Suite', senior:'Senior Suite'};
+  const CAP = {'1 o 2 personas':'1 or 2 guests', '2 personas':'2 guests', '4 personas':'4 guests', '6 personas':'6 guests'};
+  const CFG = {
+    vip: {sencilla:'1 king bed · 1 bathroom', doble:'2 double beds · 1 bathroom', junior:'1 bedroom with king bed · 1 bathroom · kitchen · dining area · laundry area', premier:'Bedroom with king bed and bathroom · bedroom with 2 twin beds · living room · dining room · kitchen · laundry · second bathroom', senior:'Bedroom with king bed and bathroom · 2 bedrooms with 2 twin beds · living room · dining room · kitchen · laundry'},
+    express: {sencilla:'1 double or queen bed · 1 bathroom', doble:'2 double beds · 1 bathroom', junior:'Main bedroom with 2 double beds · 1 bathroom · kitchen', premier:'Main bedroom with 2 double beds and bathroom · bedroom with double or queen bed and bathroom · kitchen'},
+  };
+  Object.entries(ROOMS).forEach(([t, o]) => o.list.forEach(r => { r.name = RN[r.id]; r.cfg = CFG[t][r.id]; r.cap = CAP[r.cap] || r.cap; }));
+}
 let RATE = 'rack';
-const money = (v) => { const [i, d] = v.toFixed(2).split('.'); return `$${i}<sup>,${d}</sup>`; };
-const towerName = {vip:'Torre VIP', express:'Torre Express'};
+const money = (v) => { const [i, d] = v.toFixed(2).split('.'); return `$${i}<sup>${L(',', '.')}${d}</sup>`; };
+const towerName = EN ? {vip:'VIP Tower', express:'Express Tower'} : {vip:'Torre VIP', express:'Torre Express'};
 
 document.querySelectorAll('[data-amen]').forEach(ul => ul.innerHTML = AMEN.map(([i,t]) => `<li>${svg(i)}${t}</li>`).join(''));
 
@@ -38,33 +52,38 @@ function renderRooms(){
     const t = grid.dataset.rooms, pre = t === 'vip' ? 'vip' : 'exp';
     grid.innerHTML = ROOMS[t].list.map(r => {
       const imgs = [1,2,3].map(n => `/assets/img/${pre}-${r.id}-${n}.webp`);
-      const msg = `Hola, quiero reservar una ${r.name} en la ${towerName[t]} del Hotel San Miguel.${RATE === 'rack' ? '' : ' Mi empresa tiene convenio con el hotel (tarifa empresas).'}`;
+      const msg = EN ? `Hi, I'd like to book a ${r.name} in the ${towerName[t]} at Hotel San Miguel.${RATE === 'rack' ? '' : ' My company has a corporate agreement with the hotel (corporate rate).'}`
+        : `Hola, quiero reservar una ${r.name} en la ${towerName[t]} del Hotel San Miguel.${RATE === 'rack' ? '' : ' Mi empresa tiene convenio con el hotel (tarifa empresas).'}`;
       return `<article class="room">
         <div class="room-media"><img src="${imgs[0]}" alt="${esc(r.name)} — ${towerName[t]}" loading="lazy">
-          <div class="room-thumbs">${imgs.map((s,k) => `<button class="${k?'':'on'}" data-src="${s}" aria-label="Ver foto ${k+1}"><img src="${s}" alt="" loading="lazy"></button>`).join('')}</div>
+          <div class="room-thumbs">${imgs.map((s,k) => `<button class="${k?'':'on'}" data-src="${s}" aria-label="${L('Ver foto', 'View photo')} ${k+1}"><img src="${s}" alt="" loading="lazy"></button>`).join('')}</div>
         </div>
         <div class="room-body">
           <h4>${esc(r.name)}</h4>
           <p class="room-cfg">${esc(r.cfg)}</p>
-          <div class="room-cap">${svg('user')}Capacidad: ${esc(r.cap)}</div>
+          <div class="room-cap">${svg('user')}${L('Capacidad', 'Capacity')}: ${esc(r.cap)}</div>
           <div class="room-foot">
-            <div class="price"><small>${RATE === 'rack' ? 'Por noche' : 'Con convenio'}</small><b>${money(r[RATE])}</b> <span>/ noche</span></div>
-            <a class="btn btn-gold" href="${wa(msg)}" target="_blank" rel="noopener">Reservar</a>
+            <div class="price"><small>${RATE === 'rack' ? L('Por noche', 'Per night') : L('Con convenio', 'Corporate rate')}</small><b>${money(r[RATE])}</b> <span>/ ${L('noche', 'night')}</span></div>
+            <a class="btn btn-gold" href="${wa(msg)}" target="_blank" rel="noopener">${L('Reservar', 'Book')}</a>
           </div>
           <ul class="price-notes">
-            <li>Desayuno no incluido: +$15 por persona</li>
-            <li>Persona adicional: +$${ROOMS[t].extra} por noche</li>
+            <li>${L('Desayuno no incluido: +$15 por persona', 'Breakfast not included: +$15 per person')}</li>
+            <li>${L('Persona adicional', 'Additional guest')}: +$${ROOMS[t].extra} ${L('por noche', 'per night')}</li>
           </ul>
         </div>
       </article>`;
     }).join('');
   });
   const t = document.querySelector('.tower.on').id === 't-vip' ? 'vip' : 'express';
-  document.getElementById('roomsNote').textContent = 'Precios en dólares (USD) por habitación por noche, sujetos a disponibilidad.';
+  document.getElementById('roomsNote').textContent = L('Precios en dólares (USD) por habitación por noche, sujetos a disponibilidad.', 'Prices in US dollars (USD) per room per night, subject to availability.');
   const rh = document.getElementById('rateHelp');
-  if (rh) rh.innerHTML = RATE === 'rack'
-    ? '<b>Público general:</b> la tarifa para cualquier huésped que reserva directamente con el hotel.'
-    : '<b>Empresas con convenio:</b> tarifa preferencial para empresas con un acuerdo aprobado por el hotel. Si tu empresa aún no lo tiene, <a href="/corporativo/">solicítalo aquí</a>.';
+  if (rh) rh.innerHTML = EN
+    ? (RATE === 'rack'
+      ? '<b>Standard rate:</b> the rate for any guest booking directly with the hotel.'
+      : `<b>Corporate agreement rate:</b> a preferred rate for companies with an agreement approved by the hotel. If your company doesn't have one yet, <a href="${PRE}/corporativo/">apply here</a>.`)
+    : (RATE === 'rack'
+      ? '<b>Público general:</b> la tarifa para cualquier huésped que reserva directamente con el hotel.'
+      : '<b>Empresas con convenio:</b> tarifa preferencial para empresas con un acuerdo aprobado por el hotel. Si tu empresa aún no lo tiene, <a href="/corporativo/">solicítalo aquí</a>.');
 }
 renderRooms();
 
@@ -95,6 +114,13 @@ const SALONES = [
   {n:'Salón El Guamo', pax:'30', img:'salon-el-guamo', d:'Talleres, reuniones corporativas y videoconferencias.', f:['WiFi','Audiovisuales','A/A','Coffee break']},
   {n:'Salón Río Chiquito', pax:'10–15', img:'salon-rio-chiquito', d:'Reuniones empresariales privadas y videoconferencias.', f:['WiFi','Audiovisuales','A/A','Coffee break']},
 ];
+tr(SALONES, [
+  {d:'Corporate and medical conferences, weddings, quinceañeras, christenings and social events.', f:['WiFi','A/C','Coffee break']},
+  {d:'Ideal for conferences, workshops and business meetings.', f:['WiFi','Audiovisual','A/C','Coffee break']},
+  {d:'Theater and classroom setups for workshops, conferences and meetings.', f:['WiFi','Audiovisual','A/C','Coffee break']},
+  {d:'Workshops, corporate meetings and video conferences.', f:['WiFi','Audiovisual','A/C','Coffee break']},
+  {d:'Private business meetings and video conferences.', f:['WiFi','Audiovisual','A/C','Coffee break']},
+]);
 const salEl = document.getElementById('salones');
 if (salEl) salEl.innerHTML = SALONES.map((s,i) => `<article class="salon rv d${i%3}">
   <img src="/assets/img/${s.img}.webp" alt="${esc(s.n)}" loading="lazy">
@@ -103,7 +129,7 @@ if (salEl) salEl.innerHTML = SALONES.map((s,i) => `<article class="salon rv d${i
 
 /* ── concesiones ── */
 const waNum = (t) => { const d = t.replace(/[^\d]/g, ''); return d.startsWith('58') ? d : '58' + d.replace(/^0/, ''); };
-const waBiz = (v) => `https://wa.me/${waNum(v.tel)}?text=${encodeURIComponent(`Hola, vi ${v.name} en la web del Hotel San Miguel y quiero información.`)}`;
+const waBiz = (v) => `https://wa.me/${waNum(v.tel)}?text=${encodeURIComponent(EN ? `Hi, I saw ${v.name} on the Hotel San Miguel website and would like more information.` : `Hola, vi ${v.name} en la web del Hotel San Miguel y quiero información.`)}`;
 function venueCard(v){
   const logo = v.logo ? `<div class="venue-logo"><img src="/assets/logos/${v.logo}.png" alt="Logo ${esc(v.name)}" loading="lazy"></div>` : '';
   const meta = [
@@ -112,7 +138,7 @@ function venueCard(v){
   ].filter(Boolean).join('');
   const perk = v.perk ? `<div class="perk">${svg('gift')}${esc(v.perk)}</div>` : '';
   const ig = v.ig ? `<a href="https://instagram.com/${v.ig}" target="_blank" rel="noopener">${svg('ig')}@${esc(v.ig)}</a>` : '<span></span>';
-  const tel = v.tel ? `<a href="${waBiz(v)}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(v.name)}">${svg('wa')}${esc(v.tel)}</a>` : '';
+  const tel = v.tel ? `<a href="${waBiz(v)}" target="_blank" rel="noopener" aria-label="WhatsApp ${L('de', 'for')} ${esc(v.name)}">${svg('wa')}${esc(v.tel)}</a>` : '';
   return `<article class="venue rv">
     <div class="venue-media"><img src="/assets/img/${v.img}.webp" alt="${esc(v.name)}" loading="lazy"${v.pos ? ` style="object-position:${v.pos}"` : ''}>${logo}</div>
     <div class="venue-body">
@@ -150,6 +176,31 @@ const BEAUTY = [
   {name:'Bahía Salón', type:'Belleza', img:'b-bahia', logo:'bahia', desc:'Centro de belleza especializado en cuidado personal, imagen y relajación: manicura, pedicura y peluquería.', hours:'Solo con cita previa', loc:'Lobby Club', ig:'bahiasalon.ve', tel:'0412-4883290'},
   {name:'Fresa', type:'Boutique', img:'b-fresa', logo:'fresa', desc:'Moda femenina y trajes de baño con propuestas frescas y exclusivas para cada ocasión.', loc:'Torre Express', ig:'fresa.vs', tel:'0416-4857629'},
 ];
+tr(FOOD, [
+  {type:'Mediterranean-tropical restaurant', desc:'A fresh take that blends Mediterranean flavors with the tropical character of the destination.', hours:'Daily · 6:15 a.m. – 10:00 p.m.', loc:'Express Tower lobby'},
+  {type:'Gastropub', desc:'A casual spot for good food, drinks and a sports-bar atmosphere. Breakfast, lunch, snacks and dinner.', hours:'Mon – Sun · 6:30 a.m. – 11:00 p.m.', loc:'Club lobby · Guest ext. 1036'},
+  {type:'Padel club · Restaurant', desc:'An experience that blends sport, dining and an exclusive social atmosphere, with a restaurant and bar.', hours:'Sun – Thu 5:00 p.m. – 12:00 a.m. · Fri – Sat 5:00 p.m. until close', loc:'Next to the tennis courts'},
+  {type:'Restaurant · Bar', desc:'A laid-back vibe, good music and surf-and-turf flavors, burgers, tapas and cocktails by the pool.', hours:'Wed, Thu & Sun 11:00 a.m. – 11:00 p.m. · Fri – Sat 11:00 a.m. – 3:00 a.m.', loc:'By the pool'},
+  {type:'Market · Coffee time · Restaurant', desc:'Market, bakery and restaurant: a place to enjoy coffee, good food and a warm atmosphere.', hours:'Mon – Wed & Sun 8:00 a.m. – 10:00 p.m. · Thu until 12:00 a.m. · Fri – Sat until 2:00 a.m.', loc:'Main entrance, next to Saque Pádel Club'},
+  {type:'Traditional Venezuelan restaurant', desc:'Venezuelan tradition served with authenticity, flavor and the classic touch of spit-roasted beef.', hours:'Wed – Sun · 7:00 a.m. – 11:00 p.m.', loc:'Club lobby'},
+  {type:'Mexican restaurant', desc:'Authentic Mexican flavors — tacos, margaritas and traditional cooking — in a friendly, colorful setting.', hours:'Wed 2:00 – 9:00 p.m. · Thu – Sat 12:00 – 9:00 p.m. · Closed Mon & Tue', loc:'Pool entrance'},
+  {type:'Restaurant · Café', desc:'A cozy corner where coffee and good food meet. Ideal for breakfast, lunch, dinner and meetings.', hours:'Tue – Thu 7:00 a.m. – 10:00 p.m. · Fri – Sat until 11:00 p.m. · Sun 8:00 a.m. – 8:00 p.m.', loc:'Next to the Auyante Training Center'},
+  {type:'Restaurant · Nightclub', desc:'Good food, cocktails and entertainment in a space made for enjoying the night.', hours:'Restaurant: Fri – Sat from 6:00 p.m. · Sun from 12:00 p.m. · Nightclub: Fri – Sat from 10:00 p.m.', loc:'Facing the pool'},
+]);
+tr(SPORTS, [
+  {name:'Golf Course', desc:'A course designed to enjoy every swing in a privileged setting surrounded by nature.', perk:'Complimentary green fee for guests'},
+  {type:'Padel courts', desc:'Professional courts and lessons with certified coaches. Book through Playtomic.', hours:'Sun – Thu 5:00 p.m. – 12:00 a.m. · Fri – Sat until close'},
+  {type:'Beach tennis', desc:'Court rentals and lessons for beginners and advanced players.', hours:'Mon – Sun from 5:00 p.m.', perk:'1 free hour of court time for guests'},
+  {type:'Training center', desc:'Functional fitness, CrossFit, strength training, swimming, gymnastics, weightlifting and kids\' classes.', hours:'Mon – Fri 6:00 a.m. – 9:00 p.m. · Sat 8:00 – 11:30 a.m.', perk:'Special rates for guests'},
+  {type:'Tennis · Academy', desc:'Tennis courts and an academy for kids and teens.', hours:'Academy: Mon – Fri 3:00 – 7:30 p.m.', perk:'Free courts in the morning and after 7:30 p.m.'},
+  {type:'Soccer academy', desc:'Youth soccer development academy for kids and teens.'},
+  {name:'Hotel gym', desc:'A fully equipped space to keep up your training routine during your stay.'},
+]);
+tr(BEAUTY, [
+  {type:'Spa & aesthetics', desc:'Aesthetic clinic and spa: facials, body treatments, makeup, hair salon, barbershop, nails, waxing, lashes and hyperbaric chamber.', hours:'Waxing: Mon – Sat 9:00 a.m. – 5:00 p.m.', loc:'Express Tower · Guest ext. 2003'},
+  {type:'Beauty', desc:'Beauty center specializing in personal care, image and relaxation: manicures, pedicures and hair styling.', hours:'By appointment only', loc:'Club lobby'},
+  {type:'Boutique', desc:'Women\'s fashion and swimwear with fresh, exclusive pieces for every occasion.', loc:'Express Tower'},
+]);
 if (document.getElementById('venues')) document.getElementById('venues').innerHTML = FOOD.map(venueCard).join('');
 if (document.getElementById('sports')) document.getElementById('sports').innerHTML = SPORTS.map(venueCard).join('');
 if (document.getElementById('beauty')) document.getElementById('beauty').innerHTML = BEAUTY.map(venueCard).join('');
@@ -158,7 +209,7 @@ if (document.getElementById('beauty')) document.getElementById('beauty').innerHT
 const concGrid = document.getElementById('concGrid');
 if (concGrid) {
   const ALL = [];
-  [[FOOD, 'food', '/gastronomia/'], [SPORTS.filter(v => v.img !== 'gimnasio'), 'sport', '/bienestar/'], [BEAUTY, 'beauty', '/bienestar/']].forEach(([arr, g, href]) => arr.forEach(v => {
+  [[FOOD, 'food', PRE + '/gastronomia/'], [SPORTS.filter(v => v.img !== 'gimnasio'), 'sport', PRE + '/bienestar/'], [BEAUTY, 'beauty', PRE + '/bienestar/']].forEach(([arr, g, href]) => arr.forEach(v => {
     const dup = ALL.find(x => x.name === v.name);
     if (dup) dup.g += ' ' + g; else ALL.push({...v, g, href});
   }));
@@ -166,7 +217,7 @@ if (concGrid) {
     <div class="conc-media"><img class="conc-photo" src="/assets/img/${v.img}.webp" alt="${esc(v.name)}" loading="lazy"${v.pos ? ` style="object-position:${v.pos}"` : ''}>
       <div class="conc-logo">${v.logo ? `<img src="/assets/logos/${v.logo}.png" alt="Logo ${esc(v.name)}" loading="lazy">` : `<span>${esc(v.name)}</span>`}</div></div>
     <div class="conc-b"><small>${esc(v.type)}</small><h3>${esc(v.name)}</h3>${v.hours ? `<p>${svg('clock')}${esc(v.hours)}</p>` : ''}${v.perk ? `<em>${svg('gift')}${esc(v.perk)}</em>` : ''}</div></a>
-    <div class="conc-foot">${v.tel ? `<a class="c-wa" href="${waBiz(v)}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(v.name)}">${svg('wa')}${esc(v.tel)}</a>` : '<span></span>'}${v.ig ? `<a class="c-ig" href="https://instagram.com/${esc(v.ig)}" target="_blank" rel="noopener" aria-label="Instagram de ${esc(v.name)}">${svg('ig')}@${esc(v.ig)}</a>` : ''}</div>
+    <div class="conc-foot">${v.tel ? `<a class="c-wa" href="${waBiz(v)}" target="_blank" rel="noopener" aria-label="WhatsApp ${L('de', 'for')} ${esc(v.name)}">${svg('wa')}${esc(v.tel)}</a>` : '<span></span>'}${v.ig ? `<a class="c-ig" href="https://instagram.com/${esc(v.ig)}" target="_blank" rel="noopener" aria-label="Instagram ${L('de', 'for')} ${esc(v.name)}">${svg('ig')}@${esc(v.ig)}</a>` : ''}</div>
   </article>`;
   concGrid.innerHTML = ALL.map(tile).join('');
   document.querySelectorAll('[data-conc]').forEach(b => b.addEventListener('click', () => {
