@@ -599,3 +599,12 @@ footer{background:#070D12;padding:70px 0 30px;border-top:1px solid var(--line)}
 .price-notes{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:3px}
 .price-notes li{font-size:11.5px;color:var(--t-soft);padding-left:12px;position:relative}
 .price-notes li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--gold)}
+
+/* ── language switch ── */
+.nav-lang{display:flex;align-items:center;gap:2px;margin-right:-10px;font-size:11px;font-weight:600;letter-spacing:1.5px}
+.nav-lang a{padding:6px 7px;color:rgba(255,255,255,.55);transition:color .25s}
+.nav-lang a+a{border-left:1px solid rgba(255,255,255,.25)}
+.nav-lang a:hover{color:var(--gold-l)}
+.nav-lang a[aria-current]{color:var(--gold-l)}
+@media(max-width:1320px){.nav-lang{margin-left:auto;margin-right:0}}
+.nav-links a{white-space:nowrap}
