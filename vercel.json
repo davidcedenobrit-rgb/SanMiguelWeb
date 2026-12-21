@@ -1,7 +1,7 @@
 {
   "redirects": [
-    { "source": "/demo_desayunos.html", "destination": "https://san-miguel-desayunos.vercel.app/", "permanent": true },
-    { "source": "/pass.html", "destination": "https://san-miguel-desayunos.vercel.app/pase/", "permanent": true },
+    { "source": "/demo_desayunos.html", "destination": "https://desayunos.navigroup.co/", "permanent": true },
+    { "source": "/pass.html", "destination": "https://desayunos.navigroup.co/pase/", "permanent": true },
     { "source": "/", "has": [{ "type": "host", "value": "tarjeta.sanmiguelhotelclub.com" }], "destination": "/tarjeta/", "permanent": false }
   ],
   "headers": [
