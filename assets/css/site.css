@@ -328,6 +328,7 @@ footer{background:#070D12;padding:70px 0 30px;border-top:1px solid var(--line)}
 .ft li a:hover{color:var(--gold-l)}
 .ft-bot{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:rgba(255,255,255,.35)}
 .ft-bot b{color:rgba(210,166,43,.65);font-weight:600}
+.ft-dev{color:inherit;text-decoration:none;transition:color .2s}.ft-dev:hover{color:rgba(255,255,255,.7)}.ft-dev:hover b{color:var(--gold)}
 
 /* ── floating wa ── */
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .3s var(--ease)}
