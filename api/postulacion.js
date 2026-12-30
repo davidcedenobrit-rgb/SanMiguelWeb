@@ -2,11 +2,16 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 
 const REQUIRED = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'IP_SALT'];
-for (const k of [...REQUIRED, 'RESEND_API_KEY', 'NOTIFY_EMAIL', 'NOTIFY_FROM']) {
+for (const k of [...REQUIRED, 'RESEND_API_KEY', 'NOTIFY_EMAIL', 'NOTIFY_FROM', 'NOTIFY_EMAIL_RESERVAS']) {
   if (process.env[k]) process.env[k] = process.env[k].replace(/^﻿/, '').trim();
 }
 const LIMIT = 5;
 const WINDOW_MIN = 15;
+
+// Todos los avisos van también al equipo de reservas.
+const RESERVAS_DEFAULT = 'reservas@sanmiguelhotelclub.com,reservashotelsanmiguel1@gmail.com';
+const list = (v) => String(v || '').split(',').map(s => s.trim()).filter(Boolean);
+const recipients = (base) => [...new Set([...list(base), ...list(process.env.NOTIFY_EMAIL_RESERVAS || RESERVAS_DEFAULT)].map(e => e.toLowerCase()))];
 
 const text = (min, max) => z.string().trim().min(min).max(max);
 const optional = (max) => z.string().trim().max(max).optional().transform(v => v || null);
@@ -43,7 +48,8 @@ async function sb(path, init = {}) {
 
 async function notify(d) {
   const { RESEND_API_KEY, NOTIFY_EMAIL, NOTIFY_FROM } = process.env;
-  if (!RESEND_API_KEY || !NOTIFY_EMAIL) {
+  const to = recipients(NOTIFY_EMAIL);
+  if (!RESEND_API_KEY || !to.length) {
     console.warn('[postulacion] correo no configurado; postulación guardada sin aviso');
     return;
   }
@@ -62,7 +68,7 @@ async function notify(d) {
     headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: NOTIFY_FROM || 'San Miguel Web <onboarding@resend.dev>',
-      to: NOTIFY_EMAIL.split(',').map(s => s.trim()).filter(Boolean),
+      to,
       reply_to: d.email,
       subject: `Tarifa corporativa: ${d.empresa}`,
       html,

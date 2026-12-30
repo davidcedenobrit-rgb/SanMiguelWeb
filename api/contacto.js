@@ -16,10 +16,10 @@ const ASUNTOS = {
   otro: 'Otro',
 };
 
-// Mensajes con intención de reservar: además van al equipo de reservas.
-const RESERVA = new Set(['habitaciones', 'arbol']);
+// Todos los avisos van también al equipo de reservas.
 const RESERVAS_DEFAULT = 'reservas@sanmiguelhotelclub.com,reservashotelsanmiguel1@gmail.com';
 const list = (v) => String(v || '').split(',').map(s => s.trim()).filter(Boolean);
+const recipients = (base) => [...new Set([...list(base), ...list(process.env.NOTIFY_EMAIL_RESERVAS || RESERVAS_DEFAULT)].map(e => e.toLowerCase()))];
 
 const text = (min, max) => z.string().trim().min(min).max(max);
 
@@ -49,10 +49,7 @@ async function sb(path, init = {}) {
 
 async function notify(d) {
   const { RESEND_API_KEY, NOTIFY_FROM } = process.env;
-  const to = [...new Set([
-    ...list(process.env.NOTIFY_EMAIL_CONTACTO || process.env.NOTIFY_EMAIL),
-    ...(RESERVA.has(d.asunto) ? list(process.env.NOTIFY_EMAIL_RESERVAS || RESERVAS_DEFAULT) : []),
-  ].map(e => e.toLowerCase()))];
+  const to = recipients(process.env.NOTIFY_EMAIL_CONTACTO || process.env.NOTIFY_EMAIL);
   if (!RESEND_API_KEY || !to.length) {
     console.warn('[contacto] correo no configurado');
     return false;
